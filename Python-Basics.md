@@ -308,5 +308,3 @@ todo.show_tasks()
 2. **Go through each loop iteration manually.**
 3. **Track how values change in variables.**
 4. **Use `print()` statements if confused.**
-
-Would you like more practice exercises or real-world logic problems to solve? 🚀
