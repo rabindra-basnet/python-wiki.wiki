@@ -179,9 +179,134 @@ class TodoList:
     def add_task(self, task):
         self.tasks.append(task)
 
+    def remove_task(self, task):
+        if task in self.tasks:
+            self.tasks.remove(task)
+
     def show_tasks(self):
         for idx, task in enumerate(self.tasks, 1):
             print(f"{idx}. {task}")
+
+# Usage
+todo = TodoList()
+todo.add_task("Learn Python")
+todo.add_task("Write Code")
+todo.show_tasks()
+todo.remove_task("Learn Python")
+todo.show_tasks()
+
 ```
 
 By the end of Week 1, students will be confident in Python basics, best practices, and production-level coding techniques.
+You're absolutely right—many beginners struggle with logic because they don't fully grasp how to manipulate **functions**, **data structures**, and **loops** together. Let’s break it down and develop a **step-by-step approach** to improving logic-building skills.
+
+---
+
+### **Why Beginners Struggle with Logic**
+1. **Lack of Decomposition** – They don’t break problems into smaller steps.
+2. **Forgetting Data Flow** – They don’t track how data moves through a program.
+3. **Not Practicing Enough with Patterns** – They don’t recognize common programming patterns.
+4. **Skipping Dry Runs** – They don’t test their logic with pen and paper or print statements.
+
+---
+
+## **Step-by-Step Approach to Mastering Logic**
+We’ll use **loops**, **lists**, and **functions** together to reinforce logical thinking.
+
+### **Step 1: Understanding Data Manipulation**
+First, practice accessing, modifying, and iterating over data structures.
+
+#### **Example 1: Extract Even Numbers from a List**
+```python
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+even_numbers = [num for num in numbers if num % 2 == 0]
+print(even_numbers)  # Output: [2, 4, 6, 8, 10]
+```
+👉 **What’s happening here?**
+- We loop through `numbers` using list comprehension.
+- The condition `num % 2 == 0` filters even numbers.
+- The result is stored in a new list.
+
+#### **Exercise: Can you modify this code to find odd numbers?**
+
+---
+
+### **Step 2: Writing Functions for Reusability**
+#### **Example 2: Create a Function to Count Words in a Sentence**
+```python
+def count_words(sentence):
+    words = sentence.split()
+    return len(words)
+
+print(count_words("Python is awesome!"))  # Output: 3
+```
+👉 **What’s happening here?**
+- We use `.split()` to break the sentence into words.
+- We return the length of the resulting list.
+
+#### **Exercise: Modify this function to return both the word count and the longest word.**
+
+---
+
+### **Step 3: Combining Functions and Loops**
+#### **Example 3: Find the Longest Word in a List**
+```python
+def find_longest_word(words):
+    longest = ""
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+word_list = ["apple", "banana", "cherry", "blueberry"]
+print(find_longest_word(word_list))  # Output: blueberry
+```
+👉 **What’s happening here?**
+- We iterate over the `word_list` to check each word’s length.
+- If the current word is longer than `longest`, we update it.
+
+#### **Exercise: Modify this function to return both the longest and shortest words.**
+
+---
+
+### **Step 4: Applying Logic in Real Problems**
+#### **Example 4: Creating a To-Do List Manager**
+```python
+class TodoList:
+    def __init__(self):
+        self.tasks = []
+
+    def add_task(self, task):
+        self.tasks.append(task)
+
+    def remove_task(self, task):
+        if task in self.tasks:
+            self.tasks.remove(task)
+
+    def show_tasks(self):
+        for idx, task in enumerate(self.tasks, 1):
+            print(f"{idx}. {task}")
+
+# Usage
+todo = TodoList()
+todo.add_task("Learn Python")
+todo.add_task("Write Code")
+todo.show_tasks()
+todo.remove_task("Learn Python")
+todo.show_tasks()
+```
+👉 **What’s happening here?**
+- We created a class to manage tasks.
+- `add_task()` adds a task, `remove_task()` deletes it, `show_tasks()` lists them.
+
+#### **Exercise: Modify this program to allow marking tasks as “completed.”**
+
+---
+
+## **Final Tip: Always Dry Run Your Code**
+1. **Write down sample inputs.**
+2. **Go through each loop iteration manually.**
+3. **Track how values change in variables.**
+4. **Use `print()` statements if confused.**
+
+Would you like more practice exercises or real-world logic problems to solve? 🚀
