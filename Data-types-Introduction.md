@@ -274,3 +274,145 @@ set | Unique elements, fast lookups
 <p>Using types <strong>effectively</strong> makes your Python code more <strong>efficient, readable, and bug-free</strong>. 🚀</p></body></html><!--EndFragment-->
 </body>
 </html>
+
+
+Explicitly defining variables in Python involves specifying data types using **type hints** and ensuring efficient memory usage. Let's go through examples for each data type.  
+
+---
+
+## **1️⃣ Explicitly Defining Primitive Data Types**
+Although Python is **dynamically typed**, you can use **type hints** for better readability.
+
+### **🔹 Integer (`int`)**
+```python
+x: int = 10
+y: int = -5
+print(type(x))  # <class 'int'>
+```
+
+### **🔹 Floating Point (`float`)**
+```python
+pi: float = 3.14159
+exp: float = 1.2e3  # 1200.0
+print(type(pi))  # <class 'float'>
+```
+
+### **🔹 Boolean (`bool`)**
+```python
+is_active: bool = True
+is_logged_in: bool = False
+print(type(is_active))  # <class 'bool'>
+```
+
+### **🔹 String (`str`)**
+```python
+name: str = "Alice"
+greeting: str = 'Hello, World!'
+print(type(name))  # <class 'str'>
+```
+
+### **🔹 NoneType (`None`)**
+```python
+result: None = None
+print(type(result))  # <class 'NoneType'>
+```
+
+---
+
+## **2️⃣ Explicitly Defining Collection Data Types**
+Collections hold multiple values. Using type hints makes the code clearer.
+
+### **🔹 List (`list`)**  
+**Ordered, Mutable, Duplicates Allowed**
+```python
+numbers: list[int] = [1, 2, 3, 4, 5]
+print(type(numbers))  # <class 'list'>
+```
+
+### **🔹 Tuple (`tuple`)**  
+**Ordered, Immutable, Duplicates Allowed**
+```python
+coordinates: tuple[int, int] = (10, 20)
+print(type(coordinates))  # <class 'tuple'>
+```
+
+### **🔹 Set (`set`)**  
+**Unordered, Unique Values**
+```python
+unique_numbers: set[int] = {1, 2, 3, 3, 2}  # Duplicates ignored
+print(type(unique_numbers))  # <class 'set'>
+```
+
+### **🔹 Dictionary (`dict`)**  
+**Key-Value Pairs, Ordered**
+```python
+student: dict[str, int] = {"age": 20, "marks": 85}
+print(type(student))  # <class 'dict'>
+```
+
+---
+
+## **3️⃣ Type Conversion (Explicit Casting)**
+Python allows converting one type into another.
+
+### **🔄 Convert Between Types**
+```python
+num_str: str = "123"
+num_int: int = int(num_str)  # String → Integer
+num_float: float = float(num_str)  # String → Float
+
+print(type(num_int))  # <class 'int'>
+print(type(num_float))  # <class 'float'>
+```
+
+---
+
+## **4️⃣ Advanced Data Types**
+### **🔹 Complex Numbers (`complex`)**
+```python
+z: complex = 3 + 4j
+print(type(z))  # <class 'complex'>
+```
+
+### **🔹 Bytes (`bytes`)**
+```python
+data: bytes = b"hello"
+print(type(data))  # <class 'bytes'>
+```
+
+---
+
+## **🚀 Memory Usage Optimization**
+Python variables can consume more memory than expected. We can check memory usage using `sys.getsizeof()`.
+
+```python
+import sys
+
+x: int = 100
+y: list[int] = [1, 2, 3, 4, 5]
+
+print(sys.getsizeof(x))  # 28 bytes (for int)
+print(sys.getsizeof(y))  # 96 bytes (for list)
+```
+
+### **🔹 Using `__slots__` in Classes to Reduce Memory Usage**
+```python
+class Student:
+    __slots__ = ['name', 'age']  # Restricts attributes to save memory
+    def __init__(self, name: str, age: int):
+        self.name = name
+        self.age = age
+
+s = Student("Alice", 21)
+print(s.name, s.age)
+```
+
+---
+
+### **💡 Key Takeaways**
+1️⃣ **Use type hints** (`x: int = 10`) for better readability.  
+2️⃣ **Explicit type conversion** (`int("123")`) avoids errors.  
+3️⃣ **Optimize memory usage** (`__slots__`, `sys.getsizeof()`).  
+4️⃣ **Use efficient collections** (`tuple` instead of `list` when immutable).  
+
+Would you like an example of memory-efficient large data processing? 🚀
